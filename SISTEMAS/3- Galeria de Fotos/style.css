@@ -84,3 +84,56 @@ h1 {
 .botao-curtir.curtido {
     color: red;
 }
+
+.secao-comentarios {
+    display: none;
+    flex-direction: column;
+    padding: 0 16px 16px;
+    border-top: 1px solid #0e4fb7;
+}
+
+.secao-comentarios {
+    display: flex;
+}
+
+.entrada-comentario {
+    margin-top: 10px;
+    padding: 8px;
+    border: 1px solid #108db0;
+    border-radius: 5px;
+}
+
+.botao-adicionar-comentario {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background-color: #161d29;
+    color: #4e8ab1;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    align-self: flex-start;
+    user-select: none;
+}
+
+.botao-adicionar-comentario:hover {
+    background-color: aquamarine;
+}
+
+.lista-comentarios {
+    list-style: none;
+    margin-top: 10px;
+    padding-left: 0;
+}
+
+.lista-comentarios li {
+    background: #3f70be;
+    padding: 6px 10px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+}
+
+.contador-curtidas,
+.contador-comentarios {
+    font-size: 14px;
+    user-select: none;
+}

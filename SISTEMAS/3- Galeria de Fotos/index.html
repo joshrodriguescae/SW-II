@@ -13,6 +13,7 @@
     <section class="galeria" id="galeria">
 
         <article class="cartao-foto">
+           
             <img src="img/img1.jpg" alt="descrição Rápida">
             <div class="acoes">
                 <div class="grupo-curtir">
@@ -24,9 +25,15 @@
                     <span class="contador-comentarios">0</span>
 
                 </div>
-
-
+               
             </div>
+
+            <div class="secao-comentarios">
+                <input type="text" class="entrada-comentario" placeholder="Adicionar comentário...">
+                <button class="botao-adicionar-comentario" >Comentar</button>
+                <ul class="lista-comentarios"></ul>
+            </div>
+
         </article>
 
         <article class="cartao-foto">
@@ -44,6 +51,13 @@
 
 
             </div>
+
+            <div class="secao-comentarios">
+                <input type="text" class="entrada-comentario" placeholder="Adicionar comentário...">
+                <button class="botao-adicionar-comentario" >Comentar</button>
+                <ul class="lista-comentarios"></ul>
+            </div>
+
         </article>
 
         <article class="cartao-foto">
@@ -61,6 +75,13 @@
 
 
             </div>
+
+            <div class="secao-comentarios">
+                <input type="text" class="entrada-comentario" placeholder="Adicionar comentário...">
+                <button class="botao-adicionar-comentario" >Comentar</button>
+                <ul class="lista-comentarios"></ul>
+            </div>
+
         </article>
 
         <article class="cartao-foto">
@@ -78,6 +99,13 @@
 
 
             </div>
+
+            <div class="secao-comentarios">
+                <input type="text" class="entrada-comentario" placeholder="Adicionar comentário...">
+                <button class="botao-adicionar-comentario" >Comentar</button>
+                <ul class="lista-comentarios"></ul>
+            </div>
+
         </article>
 
         <article class="cartao-foto">
@@ -95,6 +123,13 @@
 
 
             </div>
+
+            <div class="secao-comentarios">
+                <input type="text" class="entrada-comentario" placeholder="Adicionar comentário...">
+                <button class="botao-adicionar-comentario" >Comentar</button>
+                <ul class="lista-comentarios"></ul>
+            </div>
+
         </article>
 
         <article class="cartao-foto">
@@ -112,6 +147,13 @@
 
 
             </div>
+
+            <div class="secao-comentarios">
+                <input type="text" class="entrada-comentario" placeholder="Adicionar comentário...">
+                <button class="botao-adicionar-comentario" >Comentar</button>
+                <ul class="lista-comentarios"></ul>
+            </div>
+
         </article>
 
 
@@ -120,4 +162,49 @@
 
 </body>
 
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const cartoes = document.querySelectorAll(".cartao-foto");
+
+    cartoes.forEach((cartao) => {
+        const botaoCurtir = cartao.querySelector(".botao-curtir");
+        const contadorCurtidas = cartao.querySelector(".contador-curtidas");
+        const botaoComentarios = cartao.querySelector(".botao-comentarios");
+        const contadorComentarios = cartao.querySelector(".contador-comentarios");
+        const secaoComentarios = cartao.querySelector(".secao-comentarios");
+        const botaoAdicionarComentario = cartao.querySelector(".botao-adicionar-comentario");
+        const listaComentarios = cartao.querySelector(".lista-comentarios");
+        const entradaComentario = cartao.querySelector(".entrada-comentario"); // <- Adicionado
+
+        let totalCurtidas = 0;
+        let totalcomentarios = 0;
+
+        botaoCurtir.addEventListener("click", () => {
+            totalCurtidas++;
+            contadorCurtidas.textContent = totalCurtidas;
+            botaoCurtir.classList.add("curtido");
+            setTimeout(() => botaoCurtir.classList.remove("curtido"), 300);
+        });
+
+        botaoComentarios.addEventListener("click", () => {
+            secaoComentarios.classList.toggle("ativa");
+        });
+
+        botaoAdicionarComentario.addEventListener("click", () => {
+            const texto = entradaComentario.value.trim();
+            if (texto) {
+                const li = document.createElement("li");
+                li.textContent = texto;
+                listaComentarios.appendChild(li);
+                entradaComentario.value = "";
+
+                totalcomentarios++;
+                contadorComentarios.textContent = totalcomentarios;
+            }
+        });
+    });
+});
+</script>
+
 </html>
+
